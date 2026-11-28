@@ -7,7 +7,7 @@
 // Only on the site itself: not on localhost or a preview address.
 
 /** The GA4 web stream's measurement ID. */
-export const GA_MEASUREMENT_ID = 'G-XXXXXXXXXX';
+export const GA_MEASUREMENT_ID = 'G-CDE7C4K8Q9';
 /** The host the page views are counted on. */
 export const GA_HOST = 'cp20.dev';
 
