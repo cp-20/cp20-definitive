@@ -19,6 +19,7 @@ import { writeOgImage } from './og.ts';
 import { decodeNonAsciiReferences, inlineStylesheets } from './html.ts';
 import { addPlaceholders } from './placeholders.ts';
 import { addWarmManifest } from './warm.ts';
+import { analyticsHead } from './analytics.ts';
 
 const escapeXml = (s: string) =>
   stripInvalidText(String(s)).replace(
@@ -90,6 +91,10 @@ async function prerender() {
     'dist/client',
     Object.fromEntries(sitePaths(works).map((p) => [p, htmlFile(p)])),
   );
+  for (const page of pages) {
+    const html = await readFile(page, 'utf8');
+    await writeFile(page, html.replace('</head>', `${analyticsHead()}</head>`));
+  }
   // Last, once the fonts have read the stylesheets from their files.
   const stylesheet = (href: string) => readFileSync(`dist/client${href}`, 'utf8');
   for (const page of pages)
