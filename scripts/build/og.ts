@@ -1,6 +1,7 @@
 // The picture of a shared link (og:image, src/Document.tsx): the avatar, the name and the Twitter
 // and GitHub handles, laid out like a page of the site's sticker book: a loose-leaf sheet on the
-// clover desk with the index tabs on its right edge (home's pulled out), the avatar as a perforated round sticker taped down, the name under a highlighter,
+// clover desk with the index tabs on its right edge (home's pulled out), the avatar as a perforated
+// round sticker held by a strip of washi tape across its top, the name under a highlighter,
 // the accounts as its pill buttons and two of the visitors' stickers (Twemoji). Kept to who it is;
 // each page's description says the rest.
 // Drawn at build time from the same data the pages show, so it never says anything they do not.
@@ -70,14 +71,38 @@ const icon = (node: IconNode, x: number, y: number, size: number) =>
     )
     .join('')}</g>`;
 
-/** The index tabs of the sheet's right edge, as src/site/Shell.tsx labels them (the profile's
-    short label, as a phone shows it) in their pages' colours (--tab-bg in app.css). */
+/** The index tabs of the sheet's right edge (ホーム, 作品, 記事, プロフィール), by their icons in
+    src/site/Shell.tsx and their pages' colours (--tab-bg in app.css). */
 const TABS = [
-  { label: 'ホーム', icon: Grid2x2, fill: '#d9f2dc' },
-  { label: '作品', icon: Folder, fill: '#ffe5ec' },
-  { label: '記事', icon: FileText, fill: '#e0f0fd' },
-  { label: 'プロフ', icon: UserRound, fill: '#fff1c1' },
+  { icon: Grid2x2, fill: '#d9f2dc' },
+  { icon: Folder, fill: '#ffe5ec' },
+  { icon: FileText, fill: '#e0f0fd' },
+  { icon: UserRound, fill: '#fff1c1' },
 ];
+
+/** A strip of yellow washi tape, `length` long, centred on (x, y) and turned `angle` degrees:
+    torn ends, the paper under it showing through, faint fibres along it and a thin shadow. */
+function tape(x: number, y: number, angle: number, length: number) {
+  const h = 42;
+  const teeth = 6;
+  const end = (side: 1 | -1) =>
+    Array.from({ length: teeth + 1 }, (_, i) => {
+      const ty = -h / 2 + (h * i) / teeth;
+      const tx = side * (length / 2 - (i % 2 ? 4 : 0));
+      return `${tx.toFixed(1)},${ty.toFixed(1)}`;
+    });
+  const points = [...end(-1).reverse(), ...end(1)].join(' ');
+  const fibres = Array.from({ length: 5 }, (_, i) => {
+    const fy = -h / 2 + 6 + i * 7.5;
+    return `<path d="M${-length / 2 + 6} ${fy}H${length / 2 - 6}"/>`;
+  }).join('');
+  return `<g transform="translate(${x} ${y}) rotate(${angle})">
+<polygon points="${points}" transform="translate(1.5 2.5)" fill="${INK}" fill-opacity="0.1"/>
+<polygon points="${points}" fill="#ffd54f" fill-opacity="0.72"/>
+<g stroke="#fff" stroke-opacity="0.14" stroke-width="1">${fibres}</g>
+<polygon points="${points}" fill="none" stroke="#e0b52e" stroke-opacity="0.35" stroke-width="1"/>
+</g>`;
+}
 
 /** An SVG file from public/, as an inner <svg> drawn `size` wide with its top left at (x, y). */
 async function inline(file: string, x: number, y: number, size: number) {
@@ -101,18 +126,12 @@ export async function ogImage() {
   const name: Run = { text: 'しーぴー', size: 140, hand: true };
   const site: Run = { text: 'cp20.dev', size: 30, hand: true };
   const handles: Run[] = ACCOUNTS.map((a) => ({ text: a.handle, size: 34, hand: true }));
-  const tabSize = 25;
-  const set = await typesetter([
-    name,
-    site,
-    ...handles,
-    { text: TABS.map((t) => t.label).join(''), size: tabSize, hand: true },
-  ]);
+  const set = await typesetter([name, site, ...handles]);
 
   const { width, height } = OG_IMAGE;
   // The loose-leaf sheet as the site draws it: ruled in 28px squares, a pink margin line, punched
   // holes down the binding edge, and its hard shadow on the clover desk.
-  const tab = { w: 60, pull: 7 };
+  const tab = { w: 58, h: 66, pull: 7 };
   const sheet = { x: 48, y: 44, w: width - 96 - tab.w - tab.pull, h: height - 92 };
   const grid = Array.from({ length: Math.ceil(sheet.w / 28) }, (_, i) => sheet.x + 28 * (i + 1))
     .map((gx) => `<path d="M${gx} ${sheet.y}V${sheet.y + sheet.h}"/>`)
@@ -128,36 +147,36 @@ export async function ogImage() {
   }).join('');
   const marginX = sheet.x + 68;
 
-  // The index tabs, their labels set upright down the tab (vertical-rl, the long vowel turned).
+  // The index tabs, as the site cuts them: the others tucked under the sheet, its edge's line
+  // running over them; the home tab pulled out, its root running into the paper with no line
+  // between (shaded from the paper to the tab's colour) and its top and bottom lines meeting the
+  // sheet's edge.
   const right = sheet.x + sheet.w;
-  const step = tabSize * 1.02;
-  let tabY = sheet.y + 18;
   const tabs = TABS.map((t, i) => {
     const current = i === 0;
+    const y = sheet.y + 30 + i * (tab.h + 8);
     const x = right + (current ? tab.pull : 0);
-    const h = 14 + 24 + 8 + t.label.length * step + 12;
-    const cx = x + tab.w / 2;
-    const label = [...t.label]
-      .map((ch, j) => {
-        const run: Run = { text: ch, size: tabSize, hand: true };
-        const top = tabY + 14 + 24 + 8 + j * step;
-        const glyph = set(run, cx - set(run, 0, 0).width / 2, top + tabSize * 0.86).svg;
-        return ch === 'ー' ? `<g transform="rotate(90 ${cx} ${top + step / 2 - 2})">${glyph}</g>` : glyph;
-      })
-      .join('');
-    const shape = `<path d="M${x - 20} ${tabY}H${x + tab.w - 16}a16 16 0 0 1 16 16V${tabY + h - 16}a16 16 0 0 1 -16 16H${x - 20}Z"`;
-    const svg =
-      `${shape.replace(`M${x - 20}`, `M${x - 17}`).replace(/d="/, `transform="translate(3 3)" d="`)} fill="${INK}"/>` +
-      `${shape} fill="${t.fill}" stroke="${INK}" stroke-width="3"/>` +
-      icon(t.icon, cx - 12, tabY + 14, 24) +
-      label;
-    tabY += h + 6;
-    return { svg, current, y: tabY - h - 6, h };
+    const end = x + tab.w;
+    const outline = (from: number) =>
+      `M${from} ${y}H${end - 16}a16 16 0 0 1 16 16V${y + tab.h - 16}a16 16 0 0 1 -16 16H${from}`;
+    const mark = icon(t.icon, x + tab.w / 2 - 14, y + tab.h / 2 - 14, 28);
+    if (!current)
+      return (
+        `<path d="${outline(right - 20)}Z" transform="translate(3 3)" fill="${INK}"/>` +
+        `<path d="${outline(right - 20)}Z" fill="${t.fill}" stroke="${INK}" stroke-width="3"/>` +
+        mark
+      );
+    return (
+      `<path d="${outline(right + 1.5)}Z" transform="translate(3 3)" fill="${INK}"/>` +
+      `<linearGradient id="root" gradientUnits="userSpaceOnUse" x1="${right}" x2="${end}" y1="0" y2="0"><stop offset="0" stop-color="#fffcf3"/><stop offset="0.65" stop-color="${t.fill}"/></linearGradient>` +
+      `<path d="M${right - 1.5} ${y + 1.5}H${end - 16}a14.5 14.5 0 0 1 14.5 14.5V${y + tab.h - 16}a14.5 14.5 0 0 1 -14.5 14.5H${right - 1.5}Z" fill="url(#root)"/>` +
+      `<path d="${outline(right - 1.5)}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` +
+      mark
+    );
   });
-  const home = tabs[0];
 
   // The avatar, a round sticker with a perforated edge like a stamp, tilted and taped down.
-  const avatar = { cx: 316, cy: 300, r: 168 };
+  const avatar = { cx: 316, cy: 316, r: 164 };
   const perforations = Array.from({ length: 44 }, (_, i) => {
     const a = (i / 44) * Math.PI * 2;
     return `<circle cx="${(avatar.cx + Math.cos(a) * avatar.r).toFixed(2)}" cy="${(avatar.cy + Math.sin(a) * avatar.r).toFixed(2)}" r="6.5"/>`;
@@ -170,7 +189,7 @@ export async function ogImage() {
 
   // The name, with the home page's clover highlighter across its lower half.
   const textX = 540;
-  const nameY = 254;
+  const nameY = 282;
   const nameText = set(name, textX, nameY);
   // The accounts, as the home page's pill buttons: brand mark and handle, ink outline, hard shadow.
   let pillX = textX;
@@ -178,7 +197,7 @@ export async function ogImage() {
   for (const [i, a] of ACCOUNTS.entries()) {
     const text = set(handles[i], 0, 0);
     const w = 28 + 36 + 12 + text.width + 30;
-    const y = 352;
+    const y = nameY + 98;
     pills.push(
       `<rect x="${pillX + 4}" y="${y + 4}" width="${w}" height="68" rx="34" fill="${INK}"/>` +
         `<rect x="${pillX}" y="${y}" width="${w}" height="68" rx="34" fill="#fffcf3" stroke="${INK}" stroke-width="3"/>` +
@@ -206,25 +225,20 @@ export async function ogImage() {
 </defs>
 <rect width="${width}" height="${height}" fill="#cfe7c4"/>
 <rect width="${width}" height="${height}" fill="url(#dots)"/>
-${tabs
-  .filter((t) => !t.current)
-  .map((t) => t.svg)
-  .join('')}
 <rect x="${sheet.x + 7}" y="${sheet.y + 7}" width="${sheet.w}" height="${sheet.h}" rx="30" fill="${INK}"/>
 <rect x="${sheet.x + 5}" y="${sheet.y + 5}" width="${sheet.w - 2}" height="${sheet.h - 2}" rx="29" fill="#f6f0e1"/>
+${tabs.slice(1).join('')}
 <rect x="${sheet.x}" y="${sheet.y}" width="${sheet.w}" height="${sheet.h}" rx="30" fill="#fffcf3" stroke="${INK}" stroke-width="3"/>
 <g clip-path="url(#sheet)" stroke="rgb(86 150 100 / 0.12)" stroke-width="1.5">${grid}</g>
 <path d="M${marginX} ${sheet.y + 1.5}V${sheet.y + sheet.h - 1.5}" stroke="rgb(255 120 150 / 0.4)" stroke-width="2.5"/>
 ${holes}
-${home.svg}
-<rect x="${right - 2}" y="${home.y + 1.5}" width="${tab.pull + 6}" height="${home.h - 3}" fill="${TABS[0].fill}"/>
-<rect x="${right - 8}" y="${home.y + 1.5}" width="6" height="${home.h - 3}" fill="#fffcf3"/>
+${tabs[0]}
 <g transform="rotate(-6 ${avatar.cx} ${avatar.cy})">
 <g filter="url(#lift)"><rect x="${avatar.cx - avatar.r}" y="${avatar.cy - avatar.r}" width="${avatar.r * 2}" height="${avatar.r * 2}" fill="#fff" mask="url(#perforated)"/></g>
 <image x="${avatar.cx - faceR}" y="${avatar.cy - faceR}" width="${faceR * 2}" height="${faceR * 2}" clip-path="url(#face)" xlink:href="data:image/png;base64,${face.toString('base64')}"/>
 <circle cx="${avatar.cx}" cy="${avatar.cy}" r="${faceR}" fill="none" stroke="#56c271" stroke-width="5"/>
 </g>
-<rect x="${avatar.cx - 70}" y="${avatar.cy - avatar.r - 22}" width="140" height="40" fill="#ffd54f" fill-opacity="0.6" transform="rotate(4 ${avatar.cx} ${avatar.cy - avatar.r})"/>
+${tape(avatar.cx + 6, avatar.cy - avatar.r + 14, -5, 168)}
 <g filter="url(#sticker)" transform="rotate(-12 ${avatar.cx - 140} ${avatar.cy + 140})">${await inline('stamps/sparkles.svg', avatar.cx - 182, avatar.cy + 98, 84)}</g>
 <path d="M${textX - 4} ${nameY - 14}H${textX + nameText.width + 6}" stroke="#56c271" stroke-opacity="0.3" stroke-width="40" stroke-linecap="round"/>
 ${nameText.svg}
