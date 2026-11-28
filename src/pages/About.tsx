@@ -36,7 +36,7 @@ export default function About() {
         <div class="profile-intro">
           <h1>
             <small class="visually-hidden">プロフィール：</small>
-            しーぴー<span>cp20</span>
+            しーぴー
           </h1>
           <div class="profile-links">
             <For each={profile.links}>

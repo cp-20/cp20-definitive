@@ -1,21 +1,21 @@
-// The picture of a shared link (og:image, src/Document.tsx): the avatar, the name, the school and
-// the three results of the home page's note, on a sheet of the site's paper on its clover desk.
+// The picture of a shared link (og:image, src/Document.tsx): the avatar, the name and the Twitter
+// and GitHub handles, laid out like a page of the site's sticker book: a loose-leaf sheet on the
+// clover desk with the index tabs on its right edge (home's pulled out), the avatar as a perforated round sticker taped down, the name under a highlighter,
+// the accounts as its pill buttons and two of the visitors' stickers (Twemoji). Kept to who it is;
+// each page's description says the rest.
 // Drawn at build time from the same data the pages show, so it never says anything they do not.
-// The text is set in the site's faces (Yusei Magic for the name and the results, Zen Maru Gothic
-// for the school) by HarfBuzz and drawn as outlines, so the picture does not depend on the fonts of
-// the machine that builds it. The results carry the same Lucide marks as on the home page.
+// The text is set in the site's Yusei Magic by HarfBuzz and drawn as outlines, so the picture does
+// not depend on the fonts of the machine that builds it.
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import sharp from 'sharp';
 import subsetFont from 'subset-font';
 import { Blob, Buffer as GlyphBuffer, Face, Font, shape } from 'harfbuzzjs';
-import { BriefcaseBusiness, GraduationCap, Trophy, type IconNode } from 'lucide';
-import { highlightIds, milestones } from '../../src/data/editorial.ts';
+import { FileText, Folder, Grid2x2, UserRound, type IconNode } from 'lucide';
 import profile from '../../src/data/profile.json' with { type: 'json' };
 import { OG_IMAGE } from '../../src/site/pages.ts';
 
 const INK = '#2d2a33';
-const SEAL = '#d1402c';
 
 /** A line of text in Zen Maru Gothic 700, or (`hand`) in Yusei Magic, as the pages set them. */
 type Run = { text: string; size: number; hand?: true };
@@ -59,9 +59,9 @@ async function typesetter(runs: Run[]) {
   };
 }
 
-/** A Lucide icon (24×24) drawn `size` wide with its top left at (x, y), in its stroke. */
-const icon = (node: IconNode, x: number, y: number, size: number, color: string) =>
-  `<g transform="translate(${x} ${y}) scale(${size / 24})" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${node
+/** A Lucide icon (24×24) drawn `size` wide with its top left at (x, y), in ink. */
+const icon = (node: IconNode, x: number, y: number, size: number) =>
+  `<g transform="translate(${x} ${y}) scale(${size / 24})" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${node
     .map(
       ([tag, attrs]) =>
         `<${tag} ${Object.entries(attrs)
@@ -69,28 +69,51 @@ const icon = (node: IconNode, x: number, y: number, size: number, color: string)
           .join(' ')}/>`,
     )
     .join('')}</g>`;
-/** The marks of the history's kinds, as KindMark (src/components/Icon.tsx) draws them. */
-const KIND_MARKS = {
-  award: [Trophy, SEAL],
-  intern: [BriefcaseBusiness, '#3b64a8'],
-  school: [GraduationCap, 'rgb(45 42 51 / 0.78)'],
-} as const;
+
+/** The index tabs of the sheet's right edge, as src/site/Shell.tsx labels them (the profile's
+    short label, as a phone shows it) in their pages' colours (--tab-bg in app.css). */
+const TABS = [
+  { label: 'ホーム', icon: Grid2x2, fill: '#d9f2dc' },
+  { label: '作品', icon: Folder, fill: '#ffe5ec' },
+  { label: '記事', icon: FileText, fill: '#e0f0fd' },
+  { label: 'プロフ', icon: UserRound, fill: '#fff1c1' },
+];
+
+/** An SVG file from public/, as an inner <svg> drawn `size` wide with its top left at (x, y). */
+async function inline(file: string, x: number, y: number, size: number) {
+  const source = await readFile(new URL(`../../public/${file}`, import.meta.url), 'utf8');
+  return source.replace('<svg ', `<svg x="${x}" y="${y}" width="${size}" height="${size}" `);
+}
+
+/** The accounts the home page links (Twitter and GitHub), each with its handle. */
+const ACCOUNTS = profile.links
+  .filter((l) => l.name === 'Twitter' || l.name === 'GitHub')
+  .map((l) => {
+    const id = new URL(l.url).pathname.split('/')[1];
+    return {
+      icon: `images/brands/${l.name.toLowerCase()}.svg`,
+      handle: l.name === 'Twitter' ? `@${id}` : id,
+    };
+  });
 
 /** The picture as a PNG. */
 export async function ogImage() {
-  const name: Run = { text: 'しーぴー', size: 104, hand: true };
-  const seal: Run = { text: 'cp20', size: 34, hand: true };
-  const school: Run = { text: profile.affiliations[0].name, size: 36 };
-  const site: Run = { text: 'cp20.dev', size: 28, hand: true };
-  const results = highlightIds.map((id) => {
-    const m = milestones.find((m) => m.id === id)!;
-    return { run: { text: m.title, size: 38, hand: true } as Run, kind: m.kind };
-  });
-  const set = await typesetter([name, seal, school, site, ...results.map((r) => r.run)]);
+  const name: Run = { text: 'しーぴー', size: 140, hand: true };
+  const site: Run = { text: 'cp20.dev', size: 30, hand: true };
+  const handles: Run[] = ACCOUNTS.map((a) => ({ text: a.handle, size: 34, hand: true }));
+  const tabSize = 25;
+  const set = await typesetter([
+    name,
+    site,
+    ...handles,
+    { text: TABS.map((t) => t.label).join(''), size: tabSize, hand: true },
+  ]);
 
   const { width, height } = OG_IMAGE;
-  // The sheet, ruled like the site's paper, with its hard shadow on the desk.
-  const sheet = { x: 56, y: 44, w: width - 112, h: height - 92 };
+  // The loose-leaf sheet as the site draws it: ruled in 28px squares, a pink margin line, punched
+  // holes down the binding edge, and its hard shadow on the clover desk.
+  const tab = { w: 60, pull: 7 };
+  const sheet = { x: 48, y: 44, w: width - 96 - tab.w - tab.pull, h: height - 92 };
   const grid = Array.from({ length: Math.ceil(sheet.w / 28) }, (_, i) => sheet.x + 28 * (i + 1))
     .map((gx) => `<path d="M${gx} ${sheet.y}V${sheet.y + sheet.h}"/>`)
     .concat(
@@ -99,57 +122,117 @@ export async function ogImage() {
       ),
     )
     .join('');
-  const avatar = { cx: 236, cy: 214, r: 118 };
-  const siteWidth = set(site, 0, 0).width;
-  const nameText = set(name, 400, 222);
-  const sealX = 400 + nameText.width + 26;
-  const sealText = set(seal, sealX + 16, 207, '#d1402c');
-  // The note of results, tilted a little like the one on the home page.
-  const note = { x: 400, y: 318, w: 700, h: 226 };
-  const lines = results
-    .map((r, i) => {
-      const y = note.y + 72 + i * 64;
-      const [node, color] = KIND_MARKS[r.kind];
-      return icon(node, note.x + 26, y - 32, 36, color) + set(r.run, note.x + 84, y).svg;
-    })
-    .join('');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
-<rect width="${width}" height="${height}" fill="#cfe7c4"/>
-<rect x="${sheet.x + 8}" y="${sheet.y + 8}" width="${sheet.w}" height="${sheet.h}" rx="30" fill="${INK}"/>
-<rect x="${sheet.x}" y="${sheet.y}" width="${sheet.w}" height="${sheet.h}" rx="30" fill="#fffcf3" stroke="${INK}" stroke-width="3"/>
-<clipPath id="sheet"><rect x="${sheet.x}" y="${sheet.y}" width="${sheet.w}" height="${sheet.h}" rx="30"/></clipPath>
-<g clip-path="url(#sheet)" stroke="rgb(86 150 100 / 0.12)" stroke-width="1.5">${grid}</g>
-<circle cx="${avatar.cx}" cy="${avatar.cy}" r="${avatar.r + 14}" fill="#fff"/>
-<circle cx="${avatar.cx}" cy="${avatar.cy}" r="${avatar.r}" fill="none" stroke="#56c271" stroke-width="5"/>
-${nameText.svg}
-<g transform="rotate(-10 ${sealX + 50} 194)"><rect x="${sealX}" y="164" width="${sealText.width + 32}" height="58" rx="12" fill="none" stroke="#d1402c" stroke-width="4"/>${sealText.svg}</g>
-${set(school, 404, 282).svg}
-<g transform="rotate(1.2 ${note.x + note.w / 2} ${note.y + note.h / 2})">
-<rect x="${note.x + 3}" y="${note.y + 6}" width="${note.w}" height="${note.h}" fill="rgb(45 42 51 / 0.18)"/>
-<rect x="${note.x}" y="${note.y}" width="${note.w}" height="${note.h}" fill="#fff0b8"/>
-<rect x="${note.x}" y="${note.y}" width="${note.w}" height="14" fill="#ffd54f" fill-opacity="0.75"/>
-${lines}
-</g>
-${set(site, avatar.cx - siteWidth / 2, 424).svg}
-</svg>`;
-  // The avatar, round, inside its green ring.
-  const size = (avatar.r - 6) * 2;
+  const holes = Array.from({ length: Math.floor((sheet.h - 60) / 56) + 1 }, (_, i) => {
+    const cy = sheet.y + 40 + i * 56;
+    return `<circle cx="${sheet.x + 28}" cy="${cy}" r="9" fill="#cfe7c4" stroke="${INK}" stroke-width="2.5"/>`;
+  }).join('');
+  const marginX = sheet.x + 68;
+
+  // The index tabs, their labels set upright down the tab (vertical-rl, the long vowel turned).
+  const right = sheet.x + sheet.w;
+  const step = tabSize * 1.02;
+  let tabY = sheet.y + 18;
+  const tabs = TABS.map((t, i) => {
+    const current = i === 0;
+    const x = right + (current ? tab.pull : 0);
+    const h = 14 + 24 + 8 + t.label.length * step + 12;
+    const cx = x + tab.w / 2;
+    const label = [...t.label]
+      .map((ch, j) => {
+        const run: Run = { text: ch, size: tabSize, hand: true };
+        const top = tabY + 14 + 24 + 8 + j * step;
+        const glyph = set(run, cx - set(run, 0, 0).width / 2, top + tabSize * 0.86).svg;
+        return ch === 'ー' ? `<g transform="rotate(90 ${cx} ${top + step / 2 - 2})">${glyph}</g>` : glyph;
+      })
+      .join('');
+    const shape = `<path d="M${x - 20} ${tabY}H${x + tab.w - 16}a16 16 0 0 1 16 16V${tabY + h - 16}a16 16 0 0 1 -16 16H${x - 20}Z"`;
+    const svg =
+      `${shape.replace(`M${x - 20}`, `M${x - 17}`).replace(/d="/, `transform="translate(3 3)" d="`)} fill="${INK}"/>` +
+      `${shape} fill="${t.fill}" stroke="${INK}" stroke-width="3"/>` +
+      icon(t.icon, cx - 12, tabY + 14, 24) +
+      label;
+    tabY += h + 6;
+    return { svg, current, y: tabY - h - 6, h };
+  });
+  const home = tabs[0];
+
+  // The avatar, a round sticker with a perforated edge like a stamp, tilted and taped down.
+  const avatar = { cx: 316, cy: 300, r: 168 };
+  const perforations = Array.from({ length: 44 }, (_, i) => {
+    const a = (i / 44) * Math.PI * 2;
+    return `<circle cx="${(avatar.cx + Math.cos(a) * avatar.r).toFixed(2)}" cy="${(avatar.cy + Math.sin(a) * avatar.r).toFixed(2)}" r="6.5"/>`;
+  }).join('');
+  const faceR = avatar.r * 0.84;
   const face = await sharp(new URL('../../public/images/avatar-384.webp', import.meta.url).pathname)
-    .resize(size, size)
-    .composite([
-      {
-        input: Buffer.from(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}"/></svg>`,
-        ),
-        blend: 'dest-in',
-      },
-    ])
+    .resize(Math.round(faceR * 2))
     .png()
     .toBuffer();
-  return sharp(Buffer.from(svg))
-    .composite([{ input: face, left: avatar.cx - size / 2, top: avatar.cy - size / 2 }])
-    .png({ compressionLevel: 9, palette: true })
-    .toBuffer();
+
+  // The name, with the home page's clover highlighter across its lower half.
+  const textX = 540;
+  const nameY = 254;
+  const nameText = set(name, textX, nameY);
+  // The accounts, as the home page's pill buttons: brand mark and handle, ink outline, hard shadow.
+  let pillX = textX;
+  const pills = [];
+  for (const [i, a] of ACCOUNTS.entries()) {
+    const text = set(handles[i], 0, 0);
+    const w = 28 + 36 + 12 + text.width + 30;
+    const y = 352;
+    pills.push(
+      `<rect x="${pillX + 4}" y="${y + 4}" width="${w}" height="68" rx="34" fill="${INK}"/>` +
+        `<rect x="${pillX}" y="${y}" width="${w}" height="68" rx="34" fill="#fffcf3" stroke="${INK}" stroke-width="3"/>` +
+        (await inline(a.icon, pillX + 28, y + 16, 36)) +
+        set(handles[i], pillX + 28 + 36 + 12, y + 46).svg,
+    );
+    pillX += w + 24;
+  }
+  const siteText = set(site, 0, 0);
+  const siteX = sheet.x + sheet.w - 48 - siteText.width;
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="2" fill="#bcdcae"/></pattern>
+<clipPath id="sheet"><rect x="${sheet.x}" y="${sheet.y}" width="${sheet.w}" height="${sheet.h}" rx="30"/></clipPath>
+<mask id="perforated"><circle cx="${avatar.cx}" cy="${avatar.cy}" r="${avatar.r}" fill="#fff"/><g fill="#000">${perforations}</g></mask>
+<clipPath id="face"><circle cx="${avatar.cx}" cy="${avatar.cy}" r="${faceR}"/></clipPath>
+<filter id="lift" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="4" dy="6" stdDeviation="2" flood-color="${INK}" flood-opacity="0.18"/></filter>
+<filter id="sticker" x="-30%" y="-30%" width="160%" height="160%">
+<feMorphology in="SourceAlpha" operator="dilate" radius="4" result="edge"/>
+<feFlood flood-color="#fff"/><feComposite in2="edge" operator="in" result="white"/>
+<feDropShadow in="white" dx="2" dy="4" stdDeviation="2" flood-color="${INK}" flood-opacity="0.28" result="lifted"/>
+<feMerge><feMergeNode in="lifted"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs>
+<rect width="${width}" height="${height}" fill="#cfe7c4"/>
+<rect width="${width}" height="${height}" fill="url(#dots)"/>
+${tabs
+  .filter((t) => !t.current)
+  .map((t) => t.svg)
+  .join('')}
+<rect x="${sheet.x + 7}" y="${sheet.y + 7}" width="${sheet.w}" height="${sheet.h}" rx="30" fill="${INK}"/>
+<rect x="${sheet.x + 5}" y="${sheet.y + 5}" width="${sheet.w - 2}" height="${sheet.h - 2}" rx="29" fill="#f6f0e1"/>
+<rect x="${sheet.x}" y="${sheet.y}" width="${sheet.w}" height="${sheet.h}" rx="30" fill="#fffcf3" stroke="${INK}" stroke-width="3"/>
+<g clip-path="url(#sheet)" stroke="rgb(86 150 100 / 0.12)" stroke-width="1.5">${grid}</g>
+<path d="M${marginX} ${sheet.y + 1.5}V${sheet.y + sheet.h - 1.5}" stroke="rgb(255 120 150 / 0.4)" stroke-width="2.5"/>
+${holes}
+${home.svg}
+<rect x="${right - 2}" y="${home.y + 1.5}" width="${tab.pull + 6}" height="${home.h - 3}" fill="${TABS[0].fill}"/>
+<rect x="${right - 8}" y="${home.y + 1.5}" width="6" height="${home.h - 3}" fill="#fffcf3"/>
+<g transform="rotate(-6 ${avatar.cx} ${avatar.cy})">
+<g filter="url(#lift)"><rect x="${avatar.cx - avatar.r}" y="${avatar.cy - avatar.r}" width="${avatar.r * 2}" height="${avatar.r * 2}" fill="#fff" mask="url(#perforated)"/></g>
+<image x="${avatar.cx - faceR}" y="${avatar.cy - faceR}" width="${faceR * 2}" height="${faceR * 2}" clip-path="url(#face)" xlink:href="data:image/png;base64,${face.toString('base64')}"/>
+<circle cx="${avatar.cx}" cy="${avatar.cy}" r="${faceR}" fill="none" stroke="#56c271" stroke-width="5"/>
+</g>
+<rect x="${avatar.cx - 70}" y="${avatar.cy - avatar.r - 22}" width="140" height="40" fill="#ffd54f" fill-opacity="0.6" transform="rotate(4 ${avatar.cx} ${avatar.cy - avatar.r})"/>
+<g filter="url(#sticker)" transform="rotate(-12 ${avatar.cx - 140} ${avatar.cy + 140})">${await inline('stamps/sparkles.svg', avatar.cx - 182, avatar.cy + 98, 84)}</g>
+<path d="M${textX - 4} ${nameY - 14}H${textX + nameText.width + 6}" stroke="#56c271" stroke-opacity="0.3" stroke-width="40" stroke-linecap="round"/>
+${nameText.svg}
+<g filter="url(#sticker)" transform="rotate(14 ${sheet.x + sheet.w - 82} ${sheet.y + 78})">${await inline('stamps/clover.svg', sheet.x + sheet.w - 120, sheet.y + 40, 76)}</g>
+${pills.join('\n')}
+${set(site, siteX, sheet.y + sheet.h - 38, 'rgb(45 42 51 / 0.6)').svg}
+</svg>`;
+  return sharp(Buffer.from(svg)).png({ compressionLevel: 9, palette: true }).toBuffer();
 }
 
 /** Writes the picture to `file` (prerender.ts puts it in dist/client). */

@@ -40,7 +40,7 @@ export default function Home() {
             </Avif>
           </span>
           <h1 id="hero-title">
-            しーぴー<span>cp20</span>
+            しーぴー
           </h1>
           <p class="home-facts">
             東京科学大学
