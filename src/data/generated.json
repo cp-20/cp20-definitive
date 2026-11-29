@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T07:33:39.542Z",
+  "updatedAt": "2026-11-29T20:35:57.779Z",
   "articles": [
     {
       "title": "社会性",
@@ -472,12 +472,32 @@
   ],
   "repos": [
     {
+      "name": "asterion-manifest",
+      "url": "https://github.com/cp-20/asterion-manifest",
+      "description": "",
+      "language": "JavaScript",
+      "stars": 2,
+      "updatedAt": "2026-11-29T20:29:44Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "slide-craft",
+      "url": "https://github.com/cp-20/slide-craft",
+      "description": "AI エージェントに一発で通る発表スライドを作らせるスキル (規範 + 全フレーム自己レビューツール deck-check)",
+      "language": "JavaScript",
+      "stars": 0,
+      "updatedAt": "2026-11-29T17:31:43Z",
+      "fork": false,
+      "archived": false
+    },
+    {
       "name": "regex-calc",
       "url": "https://github.com/cp-20/regex-calc",
       "description": "正規表現 (s///) だけで計算する電卓 — YAPC::Tokyo 2026 LT「正規表現で電卓を作る」",
-      "language": "HTML",
-      "stars": 8,
-      "updatedAt": "2026-11-29T04:39:20Z",
+      "language": "Perl",
+      "stars": 10,
+      "updatedAt": "2026-11-29T08:17:33Z",
       "fork": false,
       "archived": false
     },
@@ -487,7 +507,7 @@
       "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
       "language": "TypeScript",
       "stars": 0,
-      "updatedAt": "2026-11-28T20:10:59Z",
+      "updatedAt": "2026-11-29T07:34:17Z",
       "fork": false,
       "archived": false
     },
@@ -518,16 +538,6 @@
       "language": "TypeScript",
       "stars": 2,
       "updatedAt": "2026-11-27T14:13:03Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "name": "asterion-manifest",
-      "url": "https://github.com/cp-20/asterion-manifest",
-      "description": "",
-      "language": "JavaScript",
-      "stars": 2,
-      "updatedAt": "2026-11-27T05:48:30Z",
       "fork": false,
       "archived": false
     },
@@ -1425,39 +1435,39 @@
   "sources": {
     "zenn.dev": {
       "status": "ok",
-      "lastSuccess": "2026-11-29T07:33:39.542Z",
+      "lastSuccess": "2026-11-29T20:35:57.779Z",
       "count": 11
     },
     "qiita.com": {
       "status": "ok",
-      "lastSuccess": "2026-11-29T07:33:39.542Z",
+      "lastSuccess": "2026-11-29T20:35:57.779Z",
       "count": 9
     },
     "note.com": {
       "status": "ok",
-      "lastSuccess": "2026-11-29T07:33:39.542Z",
+      "lastSuccess": "2026-11-29T20:35:57.779Z",
       "count": 7
     },
     "trap.jp": {
       "status": "ok",
-      "lastSuccess": "2026-11-29T07:33:39.542Z",
+      "lastSuccess": "2026-11-29T20:35:57.779Z",
       "count": 34
     },
     "sizu.me": {
       "status": "ok",
-      "lastSuccess": "2026-11-29T07:33:39.542Z",
+      "lastSuccess": "2026-11-29T20:35:57.779Z",
       "count": 12
     },
     "github.com": {
       "status": "ok",
-      "lastSuccess": "2026-11-29T07:33:39.542Z",
-      "count": 136
+      "lastSuccess": "2026-11-29T20:35:57.779Z",
+      "count": 137
     },
     "blog.cp20.dev": {
       "status": "ok",
-      "lastSuccess": "2026-11-29T07:33:39.542Z",
+      "lastSuccess": "2026-11-29T20:35:57.779Z",
       "count": 5
     }
   },
-  "checkedAt": "2026-11-29T07:33:39.542Z"
+  "checkedAt": "2026-11-29T20:35:57.779Z"
 }
