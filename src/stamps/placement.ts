@@ -124,7 +124,8 @@ function holderOf(el: HTMLElement | null) {
 }
 // What an anchor names: an element and, for words in it, the range of the character (or of the run
 // of words) the sticker is on. When the way down no longer leads to one alike (the page changed
-// since) it is the marked element, or just the element when its words changed. el is null when even
+// since, or it passes through another marked element) it is the marked element, or just the
+// element when its words changed. el is null when even
 // the marked element is missing.
 function anchorTarget(anchor: string): { el: HTMLElement | null; part?: Range } {
   let el = anchorNamed(markedName(anchor));
@@ -142,6 +143,9 @@ function anchorTarget(anchor: string): { el: HTMLElement | null; part?: Range } 
     if (next?.localName === 'picture' && step.tag !== 'picture')
       next = next.querySelector(':scope > img') ?? undefined;
     if (!next || next.localName !== step.tag || !(next instanceof HTMLElement)) return { el: base };
+    // A way down starts from the nearest marked element (anchorOf): one through another marked
+    // element counts places in a list, which is not how anchors are stored (migrate-anchors.ts).
+    if (next.dataset.stampAnchor) return { el: base };
     el = next;
   }
   return { el };
