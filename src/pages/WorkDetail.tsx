@@ -16,6 +16,7 @@ import {
   publicRepositories,
   statusLabel,
 } from '../content/works.ts';
+import { articleAnchor, keyedAnchor } from '../stamps/anchor-path.ts';
 /* U+2060 WORD JOINER: no line break between a link's last character and its trailing arrow. */
 const WORD_JOINER = '⁠';
 
@@ -70,7 +71,10 @@ export default function WorkDetail(props: { work: Work }) {
           <p class="work-summary">{w.summary ?? w.description}</p>
           <dl class="work-facts">
             {facts.map((f) => (
-              <div class={{ 'work-fact-outcome': !!f.outcome }}>
+              <div
+                class={{ 'work-fact-outcome': !!f.outcome }}
+                data-stamp-anchor={keyedAnchor('fact', f.label)}
+              >
                 <dt>{f.label}</dt>
                 <dd>
                   {f.outcome && <OutcomeMark />}
@@ -96,13 +100,13 @@ export default function WorkDetail(props: { work: Work }) {
                 </a>
               )}
               {repositories.map((r) => (
-                <a class="repo-link" href={r.url}>
+                <a class="repo-link" href={r.url} data-stamp-anchor={keyedAnchor('repo', r.url)}>
                   <Brand url={r.url} />
                   {r.name}
                 </a>
               ))}
               {more.map((l) => (
-                <a class="text-button" href={l.href}>
+                <a class="text-button" href={l.href} data-stamp-anchor={keyedAnchor('link', l.href)}>
                   {l.label}
                   <Icon name="ArrowUpRight" size={15} />
                 </a>
@@ -120,7 +124,7 @@ export default function WorkDetail(props: { work: Work }) {
         </div>
       </div>
       <div class="work-body">
-        <section aria-labelledby="work-notes">
+        <section aria-labelledby="work-notes" data-stamp-anchor="notes">
           <h2 id="work-notes">{w.kind === 'event' ? '開催メモ' : '制作メモ'}</h2>
           {w.comments.map((c) => (
             <p>
@@ -137,11 +141,11 @@ export default function WorkDetail(props: { work: Work }) {
           ))}
         </section>
         {related.length > 0 && (
-          <section aria-labelledby="work-related">
+          <section aria-labelledby="work-related" data-stamp-anchor="related">
             <h2 id="work-related">関連する記事</h2>
             <ul class="related-articles">
               {related.map((a) => (
-                <li>
+                <li data-stamp-anchor={articleAnchor(a.url)}>
                   <a href={a.url}>
                     <SourceIcon source={a.source} />
                     <span>
@@ -163,7 +167,7 @@ export default function WorkDetail(props: { work: Work }) {
           </section>
         )}
       </div>
-      <nav class="work-neighbours" aria-labelledby="work-more">
+      <nav class="work-neighbours" aria-labelledby="work-more" data-stamp-anchor="neighbours">
         <h2 id="work-more" class="works-heading">
           ほかの作品
         </h2>

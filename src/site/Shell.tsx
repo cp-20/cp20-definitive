@@ -7,6 +7,7 @@ import QrCode from '../components/QrCode.tsx';
 import { openModal } from '../components/Modal.tsx';
 import profile from '../data/profile.json';
 import { TAB_PATHS, sectionName, tabIndex } from './pages.ts';
+import { keyedAnchor } from '../stamps/anchor-path.ts';
 // The index tabs, in TAB_PATHS order. `short` is the label a phone's row of tabs shows; the link
 // keeps its full name for screen readers (the short one starts it, so a spoken "プロフ" finds it).
 const tabs: Record<(typeof TAB_PATHS)[number], { label: string; short?: string; icon: IconName }> = {
@@ -68,7 +69,11 @@ export default function Shell(props: { path: string; children: JSX.Element }) {
           <div class="footer-links">
             <For each={footerLinks}>
               {(l) => (
-                <a href={l.url} title={l.url === '/feed.xml' ? '記事の RSS フィード (XML)' : undefined}>
+                <a
+                  href={l.url}
+                  data-stamp-anchor={keyedAnchor('footer', l.url)}
+                  title={l.url === '/feed.xml' ? '記事の RSS フィード (XML)' : undefined}
+                >
                   <Brand url={l.url} />
                   {l.name}
                 </a>

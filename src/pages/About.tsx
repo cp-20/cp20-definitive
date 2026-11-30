@@ -12,6 +12,7 @@ import { works } from '../content/content.ts';
 import { workPath } from '../site/pages.ts';
 import profile from '../data/profile.json';
 import tracks from '../data/tracks.json';
+import { keyedAnchor } from '../stamps/anchor-path.ts';
 // A line of the history with its figures written by hand.
 function Emphasis(props: { text: string }) {
   return <>{splitEmphasis(props.text).map((p) => ('strong' in p ? <strong>{p.strong}</strong> : p.text))}</>;
@@ -41,7 +42,7 @@ export default function About() {
           <div class="profile-links">
             <For each={profile.links}>
               {(l) => (
-                <a href={l.url}>
+                <a href={l.url} data-stamp-anchor={keyedAnchor('profile', l.url)}>
                   <Brand url={l.url} />
                   {l.name}
                 </a>
@@ -57,7 +58,7 @@ export default function About() {
         <ul class="award-stamps">
           <For each={awardCards}>
             {(a) => (
-              <li>
+              <li data-stamp-anchor={keyedAnchor('award', a.id)}>
                 <button type="button" aria-haspopup="dialog" onClick={() => openModal(a.id)}>
                   <span class="award-year">{a.year}</span>
                   <span class="award-event">{a.event}</span>
@@ -75,7 +76,7 @@ export default function About() {
         <ul class="intern-list">
           <For each={internCards}>
             {(i) => (
-              <li>
+              <li data-stamp-anchor={keyedAnchor('intern', i.id)}>
                 <button type="button" aria-haspopup="dialog" onClick={() => openModal(i.id)}>
                   <KindMark kind="intern" />
                   <span class="intern-body">
@@ -93,12 +94,12 @@ export default function About() {
         </ul>
       </section>
       <div class="profile-history-layout">
-        <aside class="profile-details" aria-labelledby="affiliations-title">
+        <aside class="profile-details" aria-labelledby="affiliations-title" data-stamp-anchor="affiliations">
           <h2 id="affiliations-title">所属</h2>
           <ul class="profile-affiliations">
             <For each={affiliations}>
               {(a) => (
-                <li>
+                <li data-stamp-anchor={keyedAnchor('affiliation', a.url)}>
                   <a href={a.url}>
                     <Brand url={a.url} size={18} />
                     <span class="affiliation-label">{a.name}</span>
@@ -128,7 +129,11 @@ export default function About() {
                 const expandable = m.detail.length > 0 || m.links.length > 0 || !!work;
                 return (
                   <>
-                    <div class="timeline-item" data-expandable={expandable || undefined}>
+                    <div
+                      class="timeline-item"
+                      data-expandable={expandable || undefined}
+                      data-stamp-anchor={keyedAnchor('milestone', m.id)}
+                    >
                       <KindMark kind={m.kind} />
                       <div class="timeline-date">
                         <time datetime={m.year.replace('.', '-')}>{m.year}</time>
@@ -211,7 +216,7 @@ export default function About() {
         <div class="music-list">
           <For each={tracks}>
             {(t) => (
-              <a class="music-item" href={t.link}>
+              <a class="music-item" href={t.link} data-stamp-anchor={keyedAnchor('track', t.link)}>
                 <div class="music-image">
                   <Avif srcset={localImage(t.thumbnail)?.srcset} sizes={sizes.track}>
                     <img

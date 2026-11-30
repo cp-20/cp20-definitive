@@ -1,7 +1,7 @@
 // How a sticker names the element it lies on.
 import { describe, test } from 'vitest';
 import assert from 'node:assert/strict';
-import { anchorSteps, joinAnchor, markedName } from './anchor-path.ts';
+import { anchorSteps, articleAnchor, joinAnchor, keyedAnchor, markedName } from './anchor-path.ts';
 
 describe('anchor-path', () => {
   test('印の付いた名前から要素までの道筋を名前にし、読み戻せる', () => {
@@ -69,5 +69,20 @@ describe('anchor-path', () => {
   test('壊れた道筋は読めない', () => {
     assert.equal(anchorSteps('intro--div'), null);
     assert.equal(anchorSteps('intro--1div-'), null);
+  });
+
+  test('データから描く項目の名前は、並びの位置でなくその項目そのものから決まる', () => {
+    // 名前に使える id はそのまま、URL や日本語の題名は同じ値なら同じ短い名前になる
+    assert.equal(keyedAnchor('award', 'isucon2026'), 'award-isucon2026');
+    const track = keyedAnchor('track', 'https://youtu.be/rDLgXHt4yE8');
+    assert.equal(track, keyedAnchor('track', 'https://youtu.be/rDLgXHt4yE8'));
+    assert.notEqual(track, keyedAnchor('track', 'https://youtu.be/TDghyOhfy68'));
+    for (const name of [track, keyedAnchor('book', '放課後帰宅びより'), keyedAnchor('repo', 'a--b')])
+      assert.equal(joinAnchor(name, []), name);
+    // 記事の名前は以前の形のまま (保存済みのシールが指している)
+    assert.equal(
+      articleAnchor('https://zenn.dev/cp20/articles/x'),
+      keyedAnchor('article', 'https://zenn.dev/cp20/articles/x'),
+    );
   });
 });

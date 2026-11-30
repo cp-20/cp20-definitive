@@ -4,6 +4,7 @@ import Icon from '../components/Icon.tsx';
 import WorkCard from '../components/WorkCard.tsx';
 import { editionWorks, repos, sections, shortDate } from '../content/content.ts';
 import { nameParts } from '../content/name-breaks.ts';
+import { keyedAnchor } from '../stamps/anchor-path.ts';
 
 /** Recently updated repositories that say what they are (a bare name tells a visitor nothing). */
 export const describedRepos = repos.filter((r) => r.description.trim()).slice(0, 6);
@@ -15,7 +16,7 @@ export default function Works() {
       <header data-stamp-anchor="heading" class="page-heading">
         <h1>作品一覧</h1>
       </header>
-      <section class="works-section" aria-labelledby="works-featured">
+      <section class="works-section" aria-labelledby="works-featured" data-stamp-anchor="featured">
         <h2 id="works-featured" class="works-heading">
           代表作
         </h2>
@@ -28,7 +29,11 @@ export default function Works() {
       {/* One postmark per year instead of one on every work. */}
       <For each={years}>
         {(group) => (
-          <section class="works-year" aria-labelledby={`works-${group.year}`}>
+          <section
+            class="works-year"
+            aria-labelledby={`works-${group.year}`}
+            data-stamp-anchor={keyedAnchor('year', String(group.year))}
+          >
             <h2 id={`works-${group.year}`} class="year-mark">
               <span>{group.year}</span>
             </h2>
@@ -38,7 +43,7 @@ export default function Works() {
           </section>
         )}
       </For>
-      <section class="works-section" aria-labelledby="works-events">
+      <section class="works-section" aria-labelledby="works-events" data-stamp-anchor="events">
         <h2 id="works-events" class="works-heading">
           主催したイベント
         </h2>
@@ -47,7 +52,7 @@ export default function Works() {
         </div>
       </section>
       {/* The only place where the framework is the point: each year's edition was built anew. */}
-      <section class="works-section" aria-labelledby="works-editions">
+      <section class="works-section" aria-labelledby="works-editions" data-stamp-anchor="editions">
         <h2 id="works-editions" class="works-heading">
           歴代の cp20.dev
         </h2>
@@ -64,7 +69,7 @@ export default function Works() {
           </For>
         </ol>
       </section>
-      <section class="works-section" aria-labelledby="works-github">
+      <section class="works-section" aria-labelledby="works-github" data-stamp-anchor="repos">
         <div class="works-heading-row">
           <h2 id="works-github" class="works-heading">
             GitHub の最近の動き
@@ -78,7 +83,7 @@ export default function Works() {
         <ol class="repo-activity">
           <For each={describedRepos}>
             {(r) => (
-              <li>
+              <li data-stamp-anchor={keyedAnchor('repo', r.url)}>
                 <a href={r.url}>
                   <span class="repo-name">
                     <span class="repo-name-text">

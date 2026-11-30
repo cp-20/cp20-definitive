@@ -14,6 +14,7 @@ import { localImage, seriesCover } from '../content/images.ts';
 import profile from '../data/profile.json';
 import tracks from '../data/tracks.json';
 import series from '../data/series.json';
+import { keyedAnchor } from '../stamps/anchor-path.ts';
 
 // What a visitor is shown first: who, what came of it (each line opens its entry on /about), and
 // where to reach him (Twitter's DMs are the way in; there is no mail address).
@@ -39,9 +40,7 @@ export default function Home() {
               />
             </Avif>
           </span>
-          <h1 id="hero-title">
-            しーぴー
-          </h1>
+          <h1 id="hero-title">しーぴー</h1>
           <p class="home-facts">
             東京科学大学
             <wbr /> 情報工学系
@@ -53,7 +52,7 @@ export default function Home() {
           <div class="home-accounts">
             <For each={accounts}>
               {(l) => (
-                <a class="text-button" href={l.url}>
+                <a class="text-button" href={l.url} data-stamp-anchor={keyedAnchor('account', l.url)}>
                   <Brand url={l.url} size={18} />
                   {l.name}
                 </a>
@@ -65,7 +64,7 @@ export default function Home() {
           <ul>
             <For each={highlights}>
               {(m) => (
-                <li>
+                <li data-stamp-anchor={keyedAnchor('highlight', m.id)}>
                   <a href={`/about#${m.id}`}>
                     <KindMark kind={m.kind} />
                     <span class="highlight-title">
@@ -109,7 +108,7 @@ export default function Home() {
         </div>
       </section>
       <div class="home-middle">
-        <section class="home-writing" aria-labelledby="writing-title">
+        <section class="home-writing" aria-labelledby="writing-title" data-stamp-anchor="writing">
           <div class="section-heading">
             <h2 id="writing-title">最近の記事</h2>
             <a href="/articles" class="under-link">
@@ -149,7 +148,7 @@ export default function Home() {
             </For>
           </ul>
         </section>
-        <aside class="home-likes" aria-labelledby="likes-title">
+        <aside class="home-likes" aria-labelledby="likes-title" data-stamp-anchor="likes">
           <h2 id="likes-title">好きなもの</h2>
           <div class="home-favorites">
             <a href="/about#music">

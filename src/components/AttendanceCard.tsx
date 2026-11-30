@@ -5,6 +5,7 @@ import { sourceLabel, sourceTile } from './source-tiles.ts';
 import Title from './Title.tsx';
 import { daysIn, nearest, spot, stampsOf, step, tipPlace, toward, yearOf, type Stamp } from './attendance.ts';
 import { shortDate, type Article } from '../content/content.ts';
+import { keyedAnchor } from '../stamps/anchor-path.ts';
 /**
  * Where an article came out, by that place's tile (its logo on a rounded square, source-tiles.ts),
  * pressed onto the paper: on the card's day, and beside the article's title in the lists.
@@ -220,6 +221,7 @@ export function AttendanceCard(props: {
                 <a
                   href={s.a.url}
                   class="attendance-stamp"
+                  data-stamp-anchor={keyedAnchor('day', s.a.url)}
                   tabindex={s === tabStop() ? 0 : -1}
                   data-hot={props.hot === id(s) || undefined}
                   data-picked={picked() === id(s) || undefined}

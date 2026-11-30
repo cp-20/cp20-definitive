@@ -1061,8 +1061,32 @@ try {
     await expect(tab.locator(`[data-stamp-id^="${user.uid}-"]`)).toHaveCount(kept);
   await second.close();
   db.pages.delete('about');
+  await expect(page.locator(`[data-stamp-id^="${user.uid}-"]`)).toHaveCount(0);
+  // A sticker on an item of a list (an award) is stored against that item, not its place in the
+  // list, and stays on it when the list is sorted anew (an award added above it).
+  {
+    await page.evaluate(() => scrollTo(0, 0));
+    await openSheet(page);
+    const award = page.locator('[data-stamp-anchor^="award-"]').nth(1);
+    const name = (await award.getAttribute('data-stamp-anchor'))!;
+    const box = (await award.boundingBox())!;
+    await page.getByRole('button', { name: 'しーぴーのシールを貼る', exact: true }).click();
+    await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.8);
+    await saved(page);
+    const stored = Object.values(five()) as { anchor: string }[];
+    if (!stored[0]?.anchor.startsWith(name)) throw Error(`Award sticker anchored to ${stored[0]?.anchor}`);
+    await page.locator('.award-stamps').evaluate((list) => list.append(...[...list.children].reverse()));
+    await page.waitForTimeout(350);
+    const shown = (await page.locator(`[data-stamp-id^="${user.uid}-"]`).boundingBox())!;
+    const now = (await page.locator(`[data-stamp-anchor="${name}"]`).boundingBox())!;
+    const cx = shown.x + shown.width / 2,
+      cy = shown.y + shown.height / 2;
+    if (cx < now.x || cx > now.x + now.width || cy < now.y || cy > now.y + now.height)
+      throw Error('A sticker on an award left it when the awards were sorted anew');
+    db.pages.delete('about');
+  }
   passed(
-    'moving one of five stickers keeps the others; of two tabs placing at once, the refused one is undone',
+    'moving one of five stickers keeps the others; of two tabs placing at once, the refused one is undone; a sticker on an item of a list stays on it when the list is sorted anew',
   );
 
   // ── Other visitors' stickers never take the pointer or cover the index tabs ──

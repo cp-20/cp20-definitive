@@ -5,6 +5,7 @@ import { mangaCovers } from '../data/editorial.ts';
 import { seriesCover } from '../content/images.ts';
 import { spineAuthor } from '../content/series-credit.ts';
 import series from '../data/series.json';
+import { keyedAnchor } from '../stamps/anchor-path.ts';
 // Spines on a shelf; choosing one pulls that book out so its cover faces you. Every book keeps its
 // slot; the books after the open one only slide over (data-after), so the page never reflows. The
 // shelf is a tablist like the featured works: one stop for Tab, the arrow keys (and Home/End) move
@@ -51,6 +52,7 @@ export default function Bookshelf() {
             <button
               id={`book-${i()}`}
               class="book"
+              data-stamp-anchor={keyedAnchor('book', s.title)}
               role="tab"
               aria-label={`${s.title} ${s.author}`}
               aria-selected={open() === i() ? 'true' : 'false'}
@@ -109,7 +111,7 @@ export default function Bookshelf() {
       <div id="book-caption" class="book-caption" role="tabpanel" aria-labelledby={`book-${open()}`}>
         <For each={series}>
           {(s, i) => (
-            <p data-open={open() === i() || undefined}>
+            <p data-open={open() === i() || undefined} data-stamp-anchor={keyedAnchor('caption', s.title)}>
               <a href={s.link} title="公式ページを開く">
                 {s.title}
                 <Icon name="ArrowUpRight" size={15} />

@@ -151,8 +151,4 @@ export function OGImage(props: {
     </div>
   );
 }
-export const articleAnchor = (url: string) => {
-  let hash = 2166136261;
-  for (const c of url) hash = Math.imul(hash ^ c.charCodeAt(0), 16777619);
-  return `article-${(hash >>> 0).toString(36)}`;
-};
+export { articleAnchor } from '../stamps/anchor-path.ts';

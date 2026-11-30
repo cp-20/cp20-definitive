@@ -126,6 +126,17 @@ describe.skipIf(!existsSync(built('404.html')))('ビルド結果', () => {
     assert.deepEqual(bad, []);
   });
 
+  test('シールの貼り先の名前は、1つのページの中で重ならない', () => {
+    const files = [...sitePaths(mergeWorks(baseWorks, manual)).map(pageFile), '404.html'];
+    const twice = files.flatMap((file) => {
+      const names = [...read(file).matchAll(/data-stamp-anchor="([^"]*)"/g)].map(([, name]) => name);
+      return [...new Set(names.filter((name, i) => names.indexOf(name) !== i))].map(
+        (name) => `${file}: ${name}`,
+      );
+    });
+    assert.deepEqual(twice, []);
+  });
+
   test('/ と /about の h1 は別の文で、/about のものはプロフィールを名乗る', () => {
     const h1 = (file: string) => headings(read(file)).find((h) => h.level === 1)?.text;
     assert.deepEqual(

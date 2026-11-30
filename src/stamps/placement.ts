@@ -227,7 +227,12 @@ export function placeAt(x: number, y: number) {
   const labelledBy = anchor?.getAttribute('aria-labelledby');
   const heading = anchor?.querySelector('h1, h2, h3');
   const named = labelledBy ? document.getElementById(labelledBy) : null;
-  const label = (heading && spokenText(heading).trim()) || (named && spokenText(named));
+  // An item of a list (an award, a song, a link) has no heading: it is named by its own words.
+  const label =
+    (heading && spokenText(heading).trim()) ||
+    (named && spokenText(named)) ||
+    anchor?.getAttribute('aria-label') ||
+    (anchor && spokenText(anchor));
   return stampPlace(markedName(spot.anchor), label);
 }
 export function centerOf(el: Element) {

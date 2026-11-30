@@ -63,3 +63,19 @@ export function anchorSteps(anchor: string): Step[] | null {
   }
   return inOrder(steps) ? steps : null;
 }
+
+// A part of the page drawn from data (an article, a work, an award, a song) is marked with a name
+// of its own, made from what it is and not from where it stands: a sticker on it then stays on it
+// when the list around it grows, shrinks or is sorted anew. A key already fit to be a name (a
+// work's or a history entry's id) is used as it is; any other (a URL, a Japanese title) is hashed.
+const NAME_KEY = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const hashed = (key: string) => {
+  let hash = 2166136261;
+  for (const c of key) hash = Math.imul(hash ^ c.charCodeAt(0), 16777619);
+  return (hash >>> 0).toString(36);
+};
+/** The data-stamp-anchor name of the item `key` among the items called `kind` ("award", "track"). */
+export const keyedAnchor = (kind: string, key: string) =>
+  `${kind}-${NAME_KEY.test(key) && key.length <= 40 ? key : hashed(key)}`;
+/** The name of an article's row or link: the same in every list it is in (Preview.tsx). */
+export const articleAnchor = (url: string) => `article-${hashed(url)}`;
