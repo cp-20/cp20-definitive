@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T02:33:08.286Z",
+  "updatedAt": "2026-11-30T02:40:57.703Z",
   "articles": [
     {
       "title": "社会性",
@@ -477,7 +477,7 @@
       "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
       "language": "TypeScript",
       "stars": 0,
-      "updatedAt": "2026-11-30T02:32:42Z",
+      "updatedAt": "2026-11-30T02:40:35Z",
       "fork": false,
       "archived": false
     },
@@ -1435,39 +1435,39 @@
   "sources": {
     "zenn.dev": {
       "status": "ok",
-      "lastSuccess": "2026-11-30T02:33:08.286Z",
+      "lastSuccess": "2026-11-30T02:40:57.703Z",
       "count": 11
     },
     "qiita.com": {
       "status": "ok",
-      "lastSuccess": "2026-11-30T02:33:08.286Z",
+      "lastSuccess": "2026-11-30T02:40:57.703Z",
       "count": 9
     },
     "note.com": {
       "status": "ok",
-      "lastSuccess": "2026-11-30T02:33:08.286Z",
+      "lastSuccess": "2026-11-30T02:40:57.703Z",
       "count": 7
     },
     "trap.jp": {
       "status": "ok",
-      "lastSuccess": "2026-11-30T02:33:08.286Z",
+      "lastSuccess": "2026-11-30T02:40:57.703Z",
       "count": 34
     },
     "sizu.me": {
       "status": "ok",
-      "lastSuccess": "2026-11-30T02:33:08.286Z",
+      "lastSuccess": "2026-11-30T02:40:57.703Z",
       "count": 12
     },
     "github.com": {
       "status": "ok",
-      "lastSuccess": "2026-11-30T02:33:08.286Z",
+      "lastSuccess": "2026-11-30T02:40:57.703Z",
       "count": 137
     },
     "blog.cp20.dev": {
       "status": "ok",
-      "lastSuccess": "2026-11-30T02:33:08.286Z",
+      "lastSuccess": "2026-11-30T02:40:57.703Z",
       "count": 5
     }
   },
-  "checkedAt": "2026-11-30T02:33:08.286Z"
+  "checkedAt": "2026-11-30T02:40:57.703Z"
 }
