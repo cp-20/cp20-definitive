@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T02:16:41.146Z",
+  "updatedAt": "2026-12-02T02:43:48.272Z",
   "articles": [
     {
       "title": "登壇スライドの作り方 2026.11",
@@ -478,6 +478,26 @@
   ],
   "repos": [
     {
+      "name": "dice-spec-v2",
+      "url": "https://github.com/cp-20/dice-spec-v2",
+      "description": "",
+      "language": "TypeScript",
+      "stars": 2,
+      "updatedAt": "2026-12-01T20:37:52Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "cp20-definitive",
+      "url": "https://github.com/cp-20/cp20-definitive",
+      "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
+      "language": "TypeScript",
+      "stars": 0,
+      "updatedAt": "2026-12-01T02:17:42Z",
+      "fork": false,
+      "archived": false
+    },
+    {
       "name": "asterion-manifest",
       "url": "https://github.com/cp-20/asterion-manifest",
       "description": "",
@@ -488,21 +508,11 @@
       "archived": false
     },
     {
-      "name": "cp20-definitive",
-      "url": "https://github.com/cp-20/cp20-definitive",
-      "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
-      "language": "TypeScript",
-      "stars": 0,
-      "updatedAt": "2026-11-30T08:31:42Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "name": "slide-craft",
       "url": "https://github.com/cp-20/slide-craft",
       "description": "AI エージェントに一発で通る発表スライドを作らせるスキル (規範 + 全フレーム自己レビューツール deck-check)",
       "language": "JavaScript",
-      "stars": 3,
+      "stars": 10,
       "updatedAt": "2026-11-29T17:31:43Z",
       "fork": false,
       "archived": false
@@ -534,16 +544,6 @@
       "language": "TypeScript",
       "stars": 4,
       "updatedAt": "2026-11-28T02:57:27Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "name": "dice-spec-v2",
-      "url": "https://github.com/cp-20/dice-spec-v2",
-      "description": "",
-      "language": "TypeScript",
-      "stars": 2,
-      "updatedAt": "2026-11-27T14:13:03Z",
       "fork": false,
       "archived": false
     },
@@ -1441,39 +1441,39 @@
   "sources": {
     "zenn.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-01T02:16:41.146Z",
+      "lastSuccess": "2026-12-02T02:43:48.272Z",
       "count": 11
     },
     "qiita.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-01T02:16:41.146Z",
+      "lastSuccess": "2026-12-02T02:43:48.272Z",
       "count": 9
     },
     "note.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-01T02:16:41.146Z",
+      "lastSuccess": "2026-12-02T02:43:48.272Z",
       "count": 7
     },
     "trap.jp": {
       "status": "ok",
-      "lastSuccess": "2026-12-01T02:16:41.146Z",
+      "lastSuccess": "2026-12-02T02:43:48.272Z",
       "count": 34
     },
     "sizu.me": {
       "status": "ok",
-      "lastSuccess": "2026-12-01T02:16:41.146Z",
+      "lastSuccess": "2026-12-02T02:43:48.272Z",
       "count": 12
     },
     "github.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-01T02:16:41.146Z",
+      "lastSuccess": "2026-12-02T02:43:48.272Z",
       "count": 137
     },
     "blog.cp20.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-01T02:16:41.146Z",
+      "lastSuccess": "2026-12-02T02:43:48.272Z",
       "count": 6
     }
   },
-  "checkedAt": "2026-12-01T02:16:41.146Z"
+  "checkedAt": "2026-12-02T02:43:48.272Z"
 }
