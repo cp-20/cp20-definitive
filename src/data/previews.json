@@ -747,5 +747,12 @@
     "width": 1200,
     "height": 630,
     "checkedAt": "2026-12-01T02:16:52.516Z"
+  },
+  "https://blog.cp20.dev/posts/yapc-tokyo-2026/": {
+    "image": "https://blog.cp20.dev/og/3087b7a94e81140a71a5bf3b.png",
+    "icon": "https://blog.cp20.dev/favicon.svg?v=2",
+    "width": 1200,
+    "height": 630,
+    "checkedAt": "2026-12-03T07:32:37.113Z"
   }
 }

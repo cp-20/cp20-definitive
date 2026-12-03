@@ -441,6 +441,33 @@
       }
     ]
   },
+  "https://blog.cp20.dev/og/3087b7a94e81140a71a5bf3b.png": {
+    "file": "/media/62e3c2fbc12f132f432e972a.png",
+    "checkedAt": "2026-12-03T07:32:38.466Z",
+    "width": 1200,
+    "variants": [
+      {
+        "file": "/media/62e3c2fbc12f132f432e972a-320w.webp",
+        "width": 320
+      },
+      {
+        "file": "/media/62e3c2fbc12f132f432e972a-480w.webp",
+        "width": 480
+      },
+      {
+        "file": "/media/62e3c2fbc12f132f432e972a-640w.webp",
+        "width": 640
+      },
+      {
+        "file": "/media/62e3c2fbc12f132f432e972a-960w.webp",
+        "width": 960
+      },
+      {
+        "file": "/media/62e3c2fbc12f132f432e972a-1200w.webp",
+        "width": 1200
+      }
+    ]
+  },
   "https://blog.cp20.dev/og/3e179e2d680e466614322471.png": {
     "file": "/media/f9a11422aad83fdaef419eee.png",
     "checkedAt": "2026-11-30T08:31:05.882Z",

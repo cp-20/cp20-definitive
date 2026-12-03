@@ -1,6 +1,12 @@
 {
-  "updatedAt": "2026-12-02T02:43:48.272Z",
+  "updatedAt": "2026-12-03T07:32:31.118Z",
   "articles": [
+    {
+      "title": "最後の YAPC で LT 登壇してきました【YAPC::Tokyo 2026】",
+      "url": "https://blog.cp20.dev/posts/yapc-tokyo-2026/",
+      "date": "2026-12-01T15:00:00.000Z",
+      "source": "blog.cp20.dev"
+    },
     {
       "title": "登壇スライドの作り方 2026.11",
       "url": "https://blog.cp20.dev/posts/how-i-create-slides/",
@@ -483,17 +489,17 @@
       "description": "",
       "language": "TypeScript",
       "stars": 2,
-      "updatedAt": "2026-12-01T20:37:52Z",
+      "updatedAt": "2026-12-02T04:29:59Z",
       "fork": false,
       "archived": false
     },
     {
-      "name": "cp20-definitive",
-      "url": "https://github.com/cp-20/cp20-definitive",
-      "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
-      "language": "TypeScript",
+      "name": "qidenticon-server",
+      "url": "https://github.com/cp-20/qidenticon-server",
+      "description": "",
+      "language": "Go",
       "stars": 0,
-      "updatedAt": "2026-12-01T02:17:42Z",
+      "updatedAt": "2026-12-02T03:38:25Z",
       "fork": false,
       "archived": false
     },
@@ -503,7 +509,17 @@
       "description": "",
       "language": "JavaScript",
       "stars": 2,
-      "updatedAt": "2026-11-30T20:45:46Z",
+      "updatedAt": "2026-12-02T03:35:30Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "cp20-definitive",
+      "url": "https://github.com/cp-20/cp20-definitive",
+      "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
+      "language": "TypeScript",
+      "stars": 0,
+      "updatedAt": "2026-12-02T02:44:27Z",
       "fork": false,
       "archived": false
     },
@@ -512,7 +528,7 @@
       "url": "https://github.com/cp-20/slide-craft",
       "description": "AI エージェントに一発で通る発表スライドを作らせるスキル (規範 + 全フレーム自己レビューツール deck-check)",
       "language": "JavaScript",
-      "stars": 10,
+      "stars": 11,
       "updatedAt": "2026-11-29T17:31:43Z",
       "fork": false,
       "archived": false
@@ -1268,16 +1284,6 @@
       "archived": false
     },
     {
-      "name": "qidenticon-server",
-      "url": "https://github.com/cp-20/qidenticon-server",
-      "description": "",
-      "language": "Go",
-      "stars": 0,
-      "updatedAt": "2024-04-26T03:31:34Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "name": "traq-ping-bot-node",
       "url": "https://github.com/cp-20/traq-ping-bot-node",
       "description": "",
@@ -1441,39 +1447,39 @@
   "sources": {
     "zenn.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-02T02:43:48.272Z",
+      "lastSuccess": "2026-12-03T07:32:31.118Z",
       "count": 11
     },
     "qiita.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-02T02:43:48.272Z",
+      "lastSuccess": "2026-12-03T07:32:31.118Z",
       "count": 9
     },
     "note.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-02T02:43:48.272Z",
+      "lastSuccess": "2026-12-03T07:32:31.118Z",
       "count": 7
     },
     "trap.jp": {
       "status": "ok",
-      "lastSuccess": "2026-12-02T02:43:48.272Z",
+      "lastSuccess": "2026-12-03T07:32:31.118Z",
       "count": 34
     },
     "sizu.me": {
       "status": "ok",
-      "lastSuccess": "2026-12-02T02:43:48.272Z",
+      "lastSuccess": "2026-12-03T07:32:31.118Z",
       "count": 12
     },
     "github.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-02T02:43:48.272Z",
+      "lastSuccess": "2026-12-03T07:32:31.118Z",
       "count": 137
     },
     "blog.cp20.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-02T02:43:48.272Z",
-      "count": 6
+      "lastSuccess": "2026-12-03T07:32:31.118Z",
+      "count": 7
     }
   },
-  "checkedAt": "2026-12-02T02:43:48.272Z"
+  "checkedAt": "2026-12-03T07:32:31.118Z"
 }
