@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T07:32:31.118Z",
+  "updatedAt": "2026-12-04T07:58:31.229Z",
   "articles": [
     {
       "title": "最後の YAPC で LT 登壇してきました【YAPC::Tokyo 2026】",
@@ -489,7 +489,37 @@
       "description": "",
       "language": "TypeScript",
       "stars": 2,
-      "updatedAt": "2026-12-02T04:29:59Z",
+      "updatedAt": "2026-12-03T23:18:38Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "asterion-manifest",
+      "url": "https://github.com/cp-20/asterion-manifest",
+      "description": "",
+      "language": "JavaScript",
+      "stars": 2,
+      "updatedAt": "2026-12-03T17:38:10Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "traq-bot-ts",
+      "url": "https://github.com/cp-20/traq-bot-ts",
+      "description": "",
+      "language": "TypeScript",
+      "stars": 4,
+      "updatedAt": "2026-12-03T12:53:37Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "cp20-definitive",
+      "url": "https://github.com/cp-20/cp20-definitive",
+      "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
+      "language": "TypeScript",
+      "stars": 0,
+      "updatedAt": "2026-12-03T07:33:11Z",
       "fork": false,
       "archived": false
     },
@@ -500,26 +530,6 @@
       "language": "Go",
       "stars": 0,
       "updatedAt": "2026-12-02T03:38:25Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "name": "asterion-manifest",
-      "url": "https://github.com/cp-20/asterion-manifest",
-      "description": "",
-      "language": "JavaScript",
-      "stars": 2,
-      "updatedAt": "2026-12-02T03:35:30Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "name": "cp20-definitive",
-      "url": "https://github.com/cp-20/cp20-definitive",
-      "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
-      "language": "TypeScript",
-      "stars": 0,
-      "updatedAt": "2026-12-02T02:44:27Z",
       "fork": false,
       "archived": false
     },
@@ -550,16 +560,6 @@
       "language": "TypeScript",
       "stars": 0,
       "updatedAt": "2026-11-28T03:05:15Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "name": "traq-bot-ts",
-      "url": "https://github.com/cp-20/traq-bot-ts",
-      "description": "",
-      "language": "TypeScript",
-      "stars": 4,
-      "updatedAt": "2026-11-28T02:57:27Z",
       "fork": false,
       "archived": false
     },
@@ -1447,39 +1447,39 @@
   "sources": {
     "zenn.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-03T07:32:31.118Z",
+      "lastSuccess": "2026-12-04T07:58:31.229Z",
       "count": 11
     },
     "qiita.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-03T07:32:31.118Z",
+      "lastSuccess": "2026-12-04T07:58:31.229Z",
       "count": 9
     },
     "note.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-03T07:32:31.118Z",
+      "lastSuccess": "2026-12-04T07:58:31.229Z",
       "count": 7
     },
     "trap.jp": {
       "status": "ok",
-      "lastSuccess": "2026-12-03T07:32:31.118Z",
+      "lastSuccess": "2026-12-04T07:58:31.229Z",
       "count": 34
     },
     "sizu.me": {
       "status": "ok",
-      "lastSuccess": "2026-12-03T07:32:31.118Z",
+      "lastSuccess": "2026-12-04T07:58:31.229Z",
       "count": 12
     },
     "github.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-03T07:32:31.118Z",
-      "count": 137
+      "lastSuccess": "2026-12-04T07:58:31.229Z",
+      "count": 138
     },
     "blog.cp20.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-03T07:32:31.118Z",
+      "lastSuccess": "2026-12-04T07:58:31.229Z",
       "count": 7
     }
   },
-  "checkedAt": "2026-12-03T07:32:31.118Z"
+  "checkedAt": "2026-12-04T07:58:31.229Z"
 }
