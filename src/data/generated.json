@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T07:54:27.049Z",
+  "updatedAt": "2026-12-05T20:34:13.383Z",
   "articles": [
     {
       "title": "最後の YAPC で LT 登壇してきました【YAPC::Tokyo 2026】",
@@ -489,7 +489,7 @@
       "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
       "language": "TypeScript",
       "stars": 0,
-      "updatedAt": "2026-12-04T20:55:13Z",
+      "updatedAt": "2026-12-05T07:55:04Z",
       "fork": false,
       "archived": false
     },
@@ -548,7 +548,7 @@
       "url": "https://github.com/cp-20/slide-craft",
       "description": "AI エージェントに一発で通る発表スライドを作らせるスキル (規範 + 全フレーム自己レビューツール deck-check)",
       "language": "JavaScript",
-      "stars": 12,
+      "stars": 14,
       "updatedAt": "2026-11-29T17:31:43Z",
       "fork": false,
       "archived": false
@@ -1447,39 +1447,39 @@
   "sources": {
     "zenn.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-05T07:54:27.049Z",
+      "lastSuccess": "2026-12-05T20:34:13.383Z",
       "count": 11
     },
     "qiita.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-05T07:54:27.049Z",
+      "lastSuccess": "2026-12-05T20:34:13.383Z",
       "count": 9
     },
     "note.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-05T07:54:27.049Z",
+      "lastSuccess": "2026-12-05T20:34:13.383Z",
       "count": 7
     },
     "trap.jp": {
       "status": "ok",
-      "lastSuccess": "2026-12-05T07:54:27.049Z",
+      "lastSuccess": "2026-12-05T20:34:13.383Z",
       "count": 34
     },
     "sizu.me": {
       "status": "ok",
-      "lastSuccess": "2026-12-05T07:54:27.049Z",
+      "lastSuccess": "2026-12-05T20:34:13.383Z",
       "count": 12
     },
     "github.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-05T07:54:27.049Z",
+      "lastSuccess": "2026-12-05T20:34:13.383Z",
       "count": 138
     },
     "blog.cp20.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-05T07:54:27.049Z",
+      "lastSuccess": "2026-12-05T20:34:13.383Z",
       "count": 7
     }
   },
-  "checkedAt": "2026-12-05T07:54:27.049Z"
+  "checkedAt": "2026-12-05T20:34:13.383Z"
 }
