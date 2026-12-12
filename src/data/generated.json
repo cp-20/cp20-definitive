@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T15:14:14.587Z",
+  "updatedAt": "2026-12-12T09:39:54.666Z",
   "articles": [
     {
       "title": "最後の YAPC で LT 登壇してきました【YAPC::Tokyo 2026】",
@@ -484,12 +484,22 @@
   ],
   "repos": [
     {
+      "name": "traq-bot-ts",
+      "url": "https://github.com/cp-20/traq-bot-ts",
+      "description": "",
+      "language": "TypeScript",
+      "stars": 4,
+      "updatedAt": "2026-12-12T04:03:57Z",
+      "fork": false,
+      "archived": false
+    },
+    {
       "name": "asterion-manifest",
       "url": "https://github.com/cp-20/asterion-manifest",
       "description": "",
       "language": "JavaScript",
       "stars": 2,
-      "updatedAt": "2026-12-11T12:39:21Z",
+      "updatedAt": "2026-12-12T00:03:12Z",
       "fork": false,
       "archived": false
     },
@@ -499,17 +509,7 @@
       "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
       "language": "TypeScript",
       "stars": 0,
-      "updatedAt": "2026-12-10T22:54:10Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "name": "traq-bot-ts",
-      "url": "https://github.com/cp-20/traq-bot-ts",
-      "description": "",
-      "language": "TypeScript",
-      "stars": 4,
-      "updatedAt": "2026-12-10T14:33:39Z",
+      "updatedAt": "2026-12-11T15:14:52Z",
       "fork": false,
       "archived": false
     },
@@ -1447,39 +1447,39 @@
   "sources": {
     "zenn.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-11T15:14:14.587Z",
+      "lastSuccess": "2026-12-12T09:39:54.666Z",
       "count": 11
     },
     "qiita.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-11T15:14:14.587Z",
+      "lastSuccess": "2026-12-12T09:39:54.666Z",
       "count": 9
     },
     "note.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-11T15:14:14.587Z",
+      "lastSuccess": "2026-12-12T09:39:54.666Z",
       "count": 7
     },
     "trap.jp": {
       "status": "ok",
-      "lastSuccess": "2026-12-11T15:14:14.587Z",
+      "lastSuccess": "2026-12-12T09:39:54.666Z",
       "count": 34
     },
     "sizu.me": {
       "status": "ok",
-      "lastSuccess": "2026-12-11T15:14:14.587Z",
+      "lastSuccess": "2026-12-12T09:39:54.666Z",
       "count": 12
     },
     "github.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-11T15:14:14.587Z",
+      "lastSuccess": "2026-12-12T09:39:54.666Z",
       "count": 138
     },
     "blog.cp20.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-11T15:14:14.587Z",
+      "lastSuccess": "2026-12-12T09:39:54.666Z",
       "count": 7
     }
   },
-  "checkedAt": "2026-12-11T15:14:14.587Z"
+  "checkedAt": "2026-12-12T09:39:54.666Z"
 }
