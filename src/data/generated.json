@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T05:58:05.456Z",
+  "updatedAt": "2026-12-17T13:13:59.145Z",
   "articles": [
     {
       "title": "最後の YAPC で LT 登壇してきました【YAPC::Tokyo 2026】",
@@ -484,6 +484,26 @@
   ],
   "repos": [
     {
+      "name": "asterion-manifest",
+      "url": "https://github.com/cp-20/asterion-manifest",
+      "description": "",
+      "language": "JavaScript",
+      "stars": 2,
+      "updatedAt": "2026-12-17T12:05:51Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "cp20-definitive",
+      "url": "https://github.com/cp-20/cp20-definitive",
+      "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
+      "language": "TypeScript",
+      "stars": 0,
+      "updatedAt": "2026-12-17T05:58:53Z",
+      "fork": false,
+      "archived": false
+    },
+    {
       "name": "dice-spec-v2",
       "url": "https://github.com/cp-20/dice-spec-v2",
       "description": "",
@@ -494,32 +514,12 @@
       "archived": false
     },
     {
-      "name": "asterion-manifest",
-      "url": "https://github.com/cp-20/asterion-manifest",
-      "description": "",
-      "language": "JavaScript",
-      "stars": 2,
-      "updatedAt": "2026-12-17T01:41:36Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "name": "traq-bot-ts",
       "url": "https://github.com/cp-20/traq-bot-ts",
       "description": "",
       "language": "TypeScript",
       "stars": 4,
       "updatedAt": "2026-12-17T00:03:04Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "name": "cp20-definitive",
-      "url": "https://github.com/cp-20/cp20-definitive",
-      "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
-      "language": "TypeScript",
-      "stars": 0,
-      "updatedAt": "2026-12-16T21:08:45Z",
       "fork": false,
       "archived": false
     },
@@ -1447,39 +1447,40 @@
   "sources": {
     "zenn.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-17T05:58:05.456Z",
+      "lastSuccess": "2026-12-17T13:13:59.145Z",
       "count": 11
     },
     "qiita.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-17T05:58:05.456Z",
+      "lastSuccess": "2026-12-17T13:13:59.145Z",
       "count": 9
     },
     "note.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-17T05:58:05.456Z",
+      "lastSuccess": "2026-12-17T13:13:59.145Z",
       "count": 7
     },
     "trap.jp": {
-      "status": "ok",
+      "status": "stale",
       "lastSuccess": "2026-12-17T05:58:05.456Z",
-      "count": 34
+      "count": 34,
+      "reason": "unavailable"
     },
     "sizu.me": {
       "status": "ok",
-      "lastSuccess": "2026-12-17T05:58:05.456Z",
+      "lastSuccess": "2026-12-17T13:13:59.145Z",
       "count": 12
     },
     "github.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-17T05:58:05.456Z",
+      "lastSuccess": "2026-12-17T13:13:59.145Z",
       "count": 138
     },
     "blog.cp20.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-17T05:58:05.456Z",
+      "lastSuccess": "2026-12-17T13:13:59.145Z",
       "count": 7
     }
   },
-  "checkedAt": "2026-12-17T05:58:05.456Z"
+  "checkedAt": "2026-12-17T13:13:59.145Z"
 }
