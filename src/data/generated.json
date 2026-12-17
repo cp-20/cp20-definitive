@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T21:08:01.193Z",
+  "updatedAt": "2026-12-17T05:58:05.456Z",
   "articles": [
     {
       "title": "最後の YAPC で LT 登壇してきました【YAPC::Tokyo 2026】",
@@ -484,12 +484,12 @@
   ],
   "repos": [
     {
-      "name": "cp20-definitive",
-      "url": "https://github.com/cp-20/cp20-definitive",
-      "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
+      "name": "dice-spec-v2",
+      "url": "https://github.com/cp-20/dice-spec-v2",
+      "description": "",
       "language": "TypeScript",
-      "stars": 0,
-      "updatedAt": "2026-12-16T08:39:17Z",
+      "stars": 2,
+      "updatedAt": "2026-12-17T03:25:20Z",
       "fork": false,
       "archived": false
     },
@@ -499,7 +499,7 @@
       "description": "",
       "language": "JavaScript",
       "stars": 2,
-      "updatedAt": "2026-12-15T20:00:34Z",
+      "updatedAt": "2026-12-17T01:41:36Z",
       "fork": false,
       "archived": false
     },
@@ -509,17 +509,17 @@
       "description": "",
       "language": "TypeScript",
       "stars": 4,
-      "updatedAt": "2026-12-13T06:08:21Z",
+      "updatedAt": "2026-12-17T00:03:04Z",
       "fork": false,
       "archived": false
     },
     {
-      "name": "dice-spec-v2",
-      "url": "https://github.com/cp-20/dice-spec-v2",
-      "description": "",
+      "name": "cp20-definitive",
+      "url": "https://github.com/cp-20/cp20-definitive",
+      "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
       "language": "TypeScript",
-      "stars": 2,
-      "updatedAt": "2026-12-07T23:22:36Z",
+      "stars": 0,
+      "updatedAt": "2026-12-16T21:08:45Z",
       "fork": false,
       "archived": false
     },
@@ -1447,39 +1447,39 @@
   "sources": {
     "zenn.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-16T21:08:01.193Z",
+      "lastSuccess": "2026-12-17T05:58:05.456Z",
       "count": 11
     },
     "qiita.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-16T21:08:01.193Z",
+      "lastSuccess": "2026-12-17T05:58:05.456Z",
       "count": 9
     },
     "note.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-16T21:08:01.193Z",
+      "lastSuccess": "2026-12-17T05:58:05.456Z",
       "count": 7
     },
     "trap.jp": {
       "status": "ok",
-      "lastSuccess": "2026-12-16T21:08:01.193Z",
+      "lastSuccess": "2026-12-17T05:58:05.456Z",
       "count": 34
     },
     "sizu.me": {
       "status": "ok",
-      "lastSuccess": "2026-12-16T21:08:01.193Z",
+      "lastSuccess": "2026-12-17T05:58:05.456Z",
       "count": 12
     },
     "github.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-16T21:08:01.193Z",
+      "lastSuccess": "2026-12-17T05:58:05.456Z",
       "count": 138
     },
     "blog.cp20.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-16T21:08:01.193Z",
+      "lastSuccess": "2026-12-17T05:58:05.456Z",
       "count": 7
     }
   },
-  "checkedAt": "2026-12-16T21:08:01.193Z"
+  "checkedAt": "2026-12-17T05:58:05.456Z"
 }
