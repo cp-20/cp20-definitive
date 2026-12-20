@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T21:24:15.976Z",
+  "updatedAt": "2026-12-20T05:09:02.031Z",
   "articles": [
     {
       "title": "最後の YAPC で LT 登壇してきました【YAPC::Tokyo 2026】",
@@ -489,7 +489,7 @@
       "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
       "language": "TypeScript",
       "stars": 0,
-      "updatedAt": "2026-12-19T12:19:13Z",
+      "updatedAt": "2026-12-19T21:24:56Z",
       "fork": false,
       "archived": false
     },
@@ -1447,39 +1447,39 @@
   "sources": {
     "zenn.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-19T21:24:15.976Z",
+      "lastSuccess": "2026-12-20T05:09:02.031Z",
       "count": 11
     },
     "qiita.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-19T21:24:15.976Z",
+      "lastSuccess": "2026-12-20T05:09:02.031Z",
       "count": 9
     },
     "note.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-19T21:24:15.976Z",
+      "lastSuccess": "2026-12-20T05:09:02.031Z",
       "count": 7
     },
     "trap.jp": {
       "status": "ok",
-      "lastSuccess": "2026-12-19T21:24:15.976Z",
+      "lastSuccess": "2026-12-20T05:09:02.031Z",
       "count": 34
     },
     "sizu.me": {
       "status": "ok",
-      "lastSuccess": "2026-12-19T21:24:15.976Z",
+      "lastSuccess": "2026-12-20T05:09:02.031Z",
       "count": 12
     },
     "github.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-19T21:24:15.976Z",
+      "lastSuccess": "2026-12-20T05:09:02.031Z",
       "count": 138
     },
     "blog.cp20.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-19T21:24:15.976Z",
+      "lastSuccess": "2026-12-20T05:09:02.031Z",
       "count": 7
     }
   },
-  "checkedAt": "2026-12-19T21:24:15.976Z"
+  "checkedAt": "2026-12-20T05:09:02.031Z"
 }
