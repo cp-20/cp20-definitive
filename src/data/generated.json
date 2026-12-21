@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T05:46:46.380Z",
+  "updatedAt": "2026-12-21T15:32:44.151Z",
   "articles": [
     {
       "title": "最後の YAPC で LT 登壇してきました【YAPC::Tokyo 2026】",
@@ -489,7 +489,17 @@
       "description": "",
       "language": "TypeScript",
       "stars": 2,
-      "updatedAt": "2026-12-21T05:28:54Z",
+      "updatedAt": "2026-12-21T11:09:37Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "bukatsu-atemasu",
+      "url": "https://github.com/cp-20/bukatsu-atemasu",
+      "description": "○ × △ で質問に答えると、中学のときの部活を言い当てるブラウザゲーム",
+      "language": "JavaScript",
+      "stars": 0,
+      "updatedAt": "2026-12-21T10:10:18Z",
       "fork": false,
       "archived": false
     },
@@ -499,7 +509,7 @@
       "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
       "language": "TypeScript",
       "stars": 0,
-      "updatedAt": "2026-12-20T21:41:09Z",
+      "updatedAt": "2026-12-21T05:47:36Z",
       "fork": false,
       "archived": false
     },
@@ -1447,39 +1457,39 @@
   "sources": {
     "zenn.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-21T05:46:46.380Z",
+      "lastSuccess": "2026-12-21T15:32:44.151Z",
       "count": 11
     },
     "qiita.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-21T05:46:46.380Z",
+      "lastSuccess": "2026-12-21T15:32:44.151Z",
       "count": 9
     },
     "note.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-21T05:46:46.380Z",
+      "lastSuccess": "2026-12-21T15:32:44.151Z",
       "count": 7
     },
     "trap.jp": {
       "status": "ok",
-      "lastSuccess": "2026-12-21T05:46:46.380Z",
+      "lastSuccess": "2026-12-21T15:32:44.151Z",
       "count": 34
     },
     "sizu.me": {
       "status": "ok",
-      "lastSuccess": "2026-12-21T05:46:46.380Z",
+      "lastSuccess": "2026-12-21T15:32:44.151Z",
       "count": 12
     },
     "github.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-21T05:46:46.380Z",
-      "count": 138
+      "lastSuccess": "2026-12-21T15:32:44.151Z",
+      "count": 139
     },
     "blog.cp20.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-21T05:46:46.380Z",
+      "lastSuccess": "2026-12-21T15:32:44.151Z",
       "count": 7
     }
   },
-  "checkedAt": "2026-12-21T05:46:46.380Z"
+  "checkedAt": "2026-12-21T15:32:44.151Z"
 }
