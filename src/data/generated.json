@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T13:26:51.733Z",
+  "updatedAt": "2026-12-27T22:21:25.440Z",
   "articles": [
     {
       "title": "最後の YAPC で LT 登壇してきました【YAPC::Tokyo 2026】",
@@ -489,7 +489,27 @@
       "description": "Resize images and convert animated GIFs to WebP in Cloudflare Workers and Node.js with WebAssembly.",
       "language": "C",
       "stars": 1,
-      "updatedAt": "2026-12-27T13:26:48Z",
+      "updatedAt": "2026-12-27T22:20:47Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "dice-spec-v2",
+      "url": "https://github.com/cp-20/dice-spec-v2",
+      "description": "",
+      "language": "TypeScript",
+      "stars": 2,
+      "updatedAt": "2026-12-27T22:04:57Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "trpg-session-logging",
+      "url": "https://github.com/cp-20/trpg-session-logging",
+      "description": "",
+      "language": "TypeScript",
+      "stars": 0,
+      "updatedAt": "2026-12-27T16:31:39Z",
       "fork": false,
       "archived": false
     },
@@ -499,7 +519,7 @@
       "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
       "language": "TypeScript",
       "stars": 0,
-      "updatedAt": "2026-12-27T05:53:22Z",
+      "updatedAt": "2026-12-27T13:28:46Z",
       "fork": false,
       "archived": false
     },
@@ -520,16 +540,6 @@
       "language": "TypeScript",
       "stars": 8,
       "updatedAt": "2026-12-23T19:09:11Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "name": "dice-spec-v2",
-      "url": "https://github.com/cp-20/dice-spec-v2",
-      "description": "",
-      "language": "TypeScript",
-      "stars": 2,
-      "updatedAt": "2026-12-23T04:20:35Z",
       "fork": false,
       "archived": false
     },
@@ -570,16 +580,6 @@
       "language": "JavaScript",
       "stars": 0,
       "updatedAt": "2026-12-22T02:24:06Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "name": "trpg-session-logging",
-      "url": "https://github.com/cp-20/trpg-session-logging",
-      "description": "",
-      "language": "TypeScript",
-      "stars": 0,
-      "updatedAt": "2026-12-04T13:42:25Z",
       "fork": false,
       "archived": false
     },
@@ -1477,39 +1477,39 @@
   "sources": {
     "zenn.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-27T13:26:51.733Z",
+      "lastSuccess": "2026-12-27T22:21:25.440Z",
       "count": 11
     },
     "qiita.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-27T13:26:51.733Z",
+      "lastSuccess": "2026-12-27T22:21:25.440Z",
       "count": 9
     },
     "note.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-27T13:26:51.733Z",
+      "lastSuccess": "2026-12-27T22:21:25.440Z",
       "count": 7
     },
     "trap.jp": {
       "status": "ok",
-      "lastSuccess": "2026-12-27T13:26:51.733Z",
+      "lastSuccess": "2026-12-27T22:21:25.440Z",
       "count": 34
     },
     "sizu.me": {
       "status": "ok",
-      "lastSuccess": "2026-12-27T13:26:51.733Z",
+      "lastSuccess": "2026-12-27T22:21:25.440Z",
       "count": 12
     },
     "github.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-27T13:26:51.733Z",
+      "lastSuccess": "2026-12-27T22:21:25.440Z",
       "count": 142
     },
     "blog.cp20.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-27T13:26:51.733Z",
+      "lastSuccess": "2026-12-27T22:21:25.440Z",
       "count": 7
     }
   },
-  "checkedAt": "2026-12-27T13:26:51.733Z"
+  "checkedAt": "2026-12-27T22:21:25.440Z"
 }
