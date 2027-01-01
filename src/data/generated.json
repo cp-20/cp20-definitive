@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T19:54:36.601Z",
+  "updatedAt": "2027-01-01T07:01:13.478Z",
   "articles": [
     {
       "title": "気合【2026まとめ & 2027抱負】",
@@ -495,7 +495,17 @@
       "description": "Resize images and convert animated GIFs to WebP in Cloudflare Workers and Node.js with WebAssembly.",
       "language": "C",
       "stars": 1,
-      "updatedAt": "2026-12-31T19:51:37Z",
+      "updatedAt": "2027-01-01T07:01:04Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "cp20-definitive",
+      "url": "https://github.com/cp-20/cp20-definitive",
+      "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
+      "language": "TypeScript",
+      "stars": 0,
+      "updatedAt": "2026-12-31T19:55:07Z",
       "fork": false,
       "archived": false
     },
@@ -516,16 +526,6 @@
       "language": "TypeScript",
       "stars": 8,
       "updatedAt": "2026-12-31T06:55:31Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "name": "cp20-definitive",
-      "url": "https://github.com/cp-20/cp20-definitive",
-      "description": "cp20.dev definitive edition — SolidJS 2 portfolio with automatic content updates and shared stamps",
-      "language": "TypeScript",
-      "stars": 0,
-      "updatedAt": "2026-12-31T06:32:52Z",
       "fork": false,
       "archived": false
     },
@@ -1483,39 +1483,39 @@
   "sources": {
     "zenn.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-31T19:54:36.601Z",
+      "lastSuccess": "2027-01-01T07:01:13.478Z",
       "count": 11
     },
     "qiita.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-31T19:54:36.601Z",
+      "lastSuccess": "2027-01-01T07:01:13.478Z",
       "count": 9
     },
     "note.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-31T19:54:36.601Z",
+      "lastSuccess": "2027-01-01T07:01:13.478Z",
       "count": 7
     },
     "trap.jp": {
       "status": "ok",
-      "lastSuccess": "2026-12-31T19:54:36.601Z",
+      "lastSuccess": "2027-01-01T07:01:13.478Z",
       "count": 34
     },
     "sizu.me": {
       "status": "ok",
-      "lastSuccess": "2026-12-31T19:54:36.601Z",
+      "lastSuccess": "2027-01-01T07:01:13.478Z",
       "count": 13
     },
     "github.com": {
       "status": "ok",
-      "lastSuccess": "2026-12-31T19:54:36.601Z",
+      "lastSuccess": "2027-01-01T07:01:13.478Z",
       "count": 143
     },
     "blog.cp20.dev": {
       "status": "ok",
-      "lastSuccess": "2026-12-31T19:54:36.601Z",
+      "lastSuccess": "2027-01-01T07:01:13.478Z",
       "count": 7
     }
   },
-  "checkedAt": "2026-12-31T19:54:36.601Z"
+  "checkedAt": "2027-01-01T07:01:13.478Z"
 }
